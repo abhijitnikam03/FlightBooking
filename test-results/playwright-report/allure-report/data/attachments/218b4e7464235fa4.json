@@ -1,0 +1,32 @@
+[
+  {
+    "flightNumber": "43",
+    "airline": "Virgin America",
+    "price": 472.56,
+    "priceText": "$472.56"
+  },
+  {
+    "flightNumber": "234",
+    "airline": "United Airlines",
+    "price": 432.98,
+    "priceText": "$432.98"
+  },
+  {
+    "flightNumber": "9696",
+    "airline": "Aer Lingus",
+    "price": 200.98,
+    "priceText": "$200.98"
+  },
+  {
+    "flightNumber": "12",
+    "airline": "Virgin America",
+    "price": 765.32,
+    "priceText": "$765.32"
+  },
+  {
+    "flightNumber": "4346",
+    "airline": "Lufthansa",
+    "price": 233.98,
+    "priceText": "$233.98"
+  }
+]

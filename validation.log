@@ -1,0 +1,5 @@
+Flight booking validation run: 2026-12-02T07:37:26.259Z
+[PASS] Minimum one flight is available: Found 5 flight(s)
+[PASS] Cheapest flight is identified correctly: Selected $200.98; lowest available fare is $200.98
+[PASS] Booking ID is generated: Booking ID: 1796197040533
+[FAIL] Amount matches the selected flight price: Confirmation amount: 555 USD; selected fare: $200.98
