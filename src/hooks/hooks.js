@@ -1,9 +1,4 @@
-const {
-  After,
-  Before,
-  BeforeAll,
-  setDefaultTimeout,
-} = require('@cucumber/cucumber');
+const {  After,   Before,   BeforeAll,   setDefaultTimeout, } = require('@cucumber/cucumber'); 
 const { chromium } = require('playwright');
 const { PoManager } = require('../../poManager/poManager');
 const fs = require('fs');

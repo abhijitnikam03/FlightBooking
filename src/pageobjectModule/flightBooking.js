@@ -39,22 +39,29 @@ class FlightBookingPage {
     const flights = [];
 
     for (const row of rows) {
-      const cells = (await row.locator('td').allInnerTexts()).map((value) => value.trim());
+      const cellTexts = await row.locator('td').allInnerTexts();
+      const cells = [];
+      for (const value of cellTexts) {
+        cells[cells.length] = value.trim();
+      }
+
       if (cells.length < 3) {
         continue;
       }
 
-      const price = Number(cells[cells.length - 1].replace(/[^\d.]/g, ''));
+      const priceText = cells[cells.length - 1];
+      const price = Number(priceText.replace(/[^\d.]/g, ''));
       if (!Number.isFinite(price)) {
-        throw new Error(`Could not parse flight price from "${cells[cells.length - 1]}".`);
+        throw new Error(`Could not parse flight price from "${priceText}".`);
       }
 
-      flights.push({
+      const flight = {
         flightNumber: cells[1],
         airline: cells[2],
         price,
-        priceText: cells[cells.length - 1],
-      });
+        priceText,
+      };
+      flights[flights.length] = flight;
     }
 
     return flights;
@@ -68,19 +75,19 @@ class FlightBookingPage {
   }
 
   async fillPassengerDetails(details) {
-    const fields = {
-      Name: 'inputName',
-      Address: 'address',
-      City: 'city',
-      State: 'state',
-      'Zip Code': 'zipCode',
-      'Credit Card Number': 'creditCardNumber',
-      Month: 'creditCardMonth',
-      Year: 'creditCardYear',
-      'Name on Card': 'nameOnCard',
-    };
+    const fields = [
+      ['Name', 'inputName'],
+      ['Address', 'address'],
+      ['City', 'city'],
+      ['State', 'state'],
+      ['Zip Code', 'zipCode'],
+      ['Credit Card Number', 'creditCardNumber'],
+      ['Month', 'creditCardMonth'],
+      ['Year', 'creditCardYear'],
+      ['Name on Card', 'nameOnCard'],
+    ];
 
-    for (const [label, name] of Object.entries(fields)) {
+    for (const [label, name] of fields) {
       if (!details[label]) {
         throw new Error(`Missing passenger detail: ${label}.`);
       }
